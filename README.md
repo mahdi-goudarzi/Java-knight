@@ -99,3 +99,6 @@ Every player class **must** implement exactly the following 5 actions. Every act
 ## Submission ⌛
 - **Deadline**: Submit your assignment before **May 9th, 2026**.
 - **Submission Format**: Push your code to your forked repository, create a PR, and include a clear `README.md`.
+
+---
+###### Born of God and Void. You shall seal the blinding light that plagues their dreams. You are the Vessel. You are the Java Knight.
