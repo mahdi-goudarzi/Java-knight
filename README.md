@@ -96,8 +96,8 @@ Ser Duncan Mana: 40/40
 ```
 Goblin's Turn :
 👹 Goblin used Critical Strike!
-💥 Critical hit! Sir Duncan took 20 damage!
-Sir Duncan has 25/45 HP remaining.
+💥 Critical hit! Ser Duncan took 20 damage!
+Ser Duncan has 25/45 HP remaining.
 ```
 🔹 *Narrative Console:* Use ANSI escape codes to print colorful narrative logs (e.g., Red for damage, Blue for Mana usage, Green for healing).
 
