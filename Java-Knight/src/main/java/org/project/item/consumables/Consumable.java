@@ -1,4 +1,4 @@
-package org.project.object.consumables;
+package org.project.item.consumables;
 
 // TODO: UPDATE IMPLEMENTATION
 public abstract class Consumable {

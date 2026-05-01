@@ -1,6 +1,6 @@
 package org.project.entity.enemies;
 
-import org.project.object.weapons.Weapon;
+import org.project.item.weapons.Weapon;
 
 // TODO: UPDATE IMPLEMENTATION
 public abstract class Enemy {
@@ -15,7 +15,6 @@ public abstract class Enemy {
         this.weapon = weapon;
     }
 
-    // TODO: (BONUS) UPDATE THE FORMULA OF TAKING DAMAGE
     @Override
     public void takeDamage(int damage) {
         hp -= damage;

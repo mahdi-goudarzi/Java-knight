@@ -1,4 +1,4 @@
-package org.project.object.armors;
+package org.project.item.armors;
 
 // TODO: UPDATE IMPLEMENTATION
 public abstract class Armor {

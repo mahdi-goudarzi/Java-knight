@@ -7,7 +7,7 @@ A turn-based RPG with Roguelike elements which can be run in the terminal.
 ### **Introduction**
 Welcome to **Java knight**, a turn-based RPG inspired by Roguelike games! In this assignment, you will develop a **text-based role-playing game (RPG)**. This project is designed to rigorously test your understanding of **Object-Oriented Programming (OOP) principles**.
 
-⚠️ **MANDATORY REQUIREMENT:** You **must** utilize all the OOP concepts you have learned so far—including *Inheritance, Interfaces, Abstract Classes, Encapsulation, Polymorphism, Overloading, and Overriding*. It is extremely important that you use everything in its right place. Your design and architecture will be heavily graded based on how well you apply these principles to avoid code duplication and maintain a clean structure.
+⚠️ **REQUIREMENT:** You **must** utilize all the OOP concepts you have learned so far—including *Inheritance, Interfaces, Abstract Classes, Encapsulation, Polymorphism, Overloading, and Overriding*. It is extremely important that you use everything in its right place. Your design and architecture will be graded based on how well you apply these principles to avoid code duplication and maintain a clean structure.
 
 🎯 **Your goal is not just to complete the assignment but to learn and apply OOP effectively!**
 
@@ -39,7 +39,7 @@ git checkout -b develop
 
 A well-structured OOP hierarchy is crucial. Avoid duplicating code by placing shared logic in abstract classes.
 
-- **Entities & Locations:** You have `Entity`, `Object`(Bonus) , and `Location`.
+- **Entities & Locations:** You have `Entity`, `Item`(Bonus) , and `Location`.
 - **Players:** `Player` is an abstract class implementing `Entity`. Subclasses: `Wizard`, `Knight`, `Assassin`.
     - **Base Stat Differences:** Each class must have distinct starting stats. For example:
         - **Knight:** Highest Base Damage.
@@ -47,7 +47,7 @@ A well-structured OOP hierarchy is crucial. Avoid duplicating code by placing sh
         - **Assassin:** Highest Max Stamina/Mana.
 - **Enemies:** `Enemy` is an abstract class implementing `Entity`. Subclasses: `Skeleton`, `Goblin`, `Vampire`, and **`Dragon`**.
     - **The Boss:** Even though `Dragon` is the final boss, it **must** be a subclass of `Enemy` to inherit common combat properties, while possessing extremely high stats and unique mechanics.
-- **Objects (Bonus):** `Consumable`, `Armor`, `Weapon` are abstract classes implementing `Object`. example :
+- **Item (Bonus):** `Consumable`, `Armor`, `Weapon` are abstract classes implementing `Item`. example :
     - KnightArmor extends Armor - you can add more subclasses of Armor for extra score
     - Sword extends Weapon - you can add more subclasses of Weapon for extra score
 
@@ -57,7 +57,7 @@ A well-structured OOP hierarchy is crucial. Avoid duplicating code by placing sh
 
 **Player Actions (The Rule of Five):**
 Every player class **must** implement exactly the following 5 actions (You can use an interface like `ICombatActions`). Every action (except Light Attack) consumes a specific amount of Mana/Stamina. The **Special Ability** must consume the *highest* amount of Mana compared to the others.
-1. **Light Attack:** Deals moderate damage and costs **NO Mana**. *Note: If the player runs out of Mana/Stamina, this is the ONLY action they can perform.*
+1. **Light Attack:** Deals moderate damage and costs **NO Mana**. (Note: If the player runs out of Mana/Stamina, this is the ONLY action they can perform.)
 2. **Heavy Attack:** Deals high damage, medium Mana cost.
 3. **Defend:** Completely blocks or significantly reduces the damage of the enemy's *next* strike. Medium Mana cost.
 4. **Heal:** Restores a portion of the player's HP. Medium-high Mana cost.
@@ -136,8 +136,8 @@ while (player.isAlive() && enemy.isAlive())
 
 ✅ **Dynamic Economy & Merchant System:** Implement coins that drop from enemies. Add a "Visit Merchant" option to the main loop where players can spend coins to buy specific weapons, armors, or potions.  
 ✅ **Multiple Weapons & Inventory:** Players can buy, store, and swap between multiple weapons mid-combat.  
-✅ **Multiplayer/Party Mode:** Allow multiple players to team up. The Dragon's breath attack will damage the entire party simultaneously.  
-✅ **(Bonus) PvP Mode:** Implement a **Player vs. Player** combat system.
+✅ **Multiplayer/Party Mode:** Allow multiple players to team up and fight multiple enemies together. The Dragon's breath attack will damage the entire party simultaneously.  
+✅ **PvP Mode:** Implement a **Player vs. Player** combat system.
 
 ### 6️⃣ Step 6: Write a Comprehensive README 📄
 As the final mandatory step of your development, you must replace the default `README.md` with your own comprehensive documentation. Your README should include:
@@ -150,15 +150,16 @@ As the final mandatory step of your development, you must replace the default `R
 
 ## Evaluation Criteria ⚖
 
-| **Criteria**           | **Points**  |
-|------------------------|------------|
-| **Strict application of all OOP principles (Mandatory)** | **40** |
-| Correct class hierarchy, Base stats & standard 5-action system | **20** |
-| Working combat mechanics, Leveling System & Enemy abilities | **20** |
-| Game Loop (3 Choices, Scaling XP & RNG Keys) | **10** |
-| Meaningful, interactive, & colored console outputs | **10** |
-| Clear and Comprehensive `README.md` | **10** |
-| **Total Score** | **110** |
+| **Criteria**                                                | **Points** |
+|-------------------------------------------------------------|------------|
+| Proper use of OOP principles                                | **50**     |
+| Working combat mechanics, Leveling System & Enemy abilities | **20**     |
+| Clear and Comprehensive `README.md`                         | **20**     |
+| Code readability, documentation, and comments               | **10**     |
+| Meaningful, interactive, & colored console outputs          | **10**     |
+| Inventory (item) and Merchant System (bonus)                | **20**     |
+| Other Extra features (bonus tasks)                          | **20**     |
+| **Total Score**                                             | **150**    |
 
 ## Tips 🚀
 - **Follow OOP principles**: Avoid redundant code by using inheritance properly. Think carefully about what belongs in an abstract class vs. a specific subclass. Make sure you use overriding and overloading correctly.
@@ -166,8 +167,8 @@ As the final mandatory step of your development, you must replace the default `R
 - **Ask for help**: If you're stuck, reach out to your classmates or mentors.
 
 ## Submission ⌛
-- **Deadline**: Submit your assignment before **May 9th, 2026**.
+- **Deadline**: Submit your assignment before **21 Ordibehesht (May 11th, 2026)**.
 - **Submission Format**: Push your code to your forked repository, create a PR, and ensure your comprehensive `README.md` is included in the root directory.
 
 ![cover](Readme_Pictures/image.png)
-###### Born of God and Void. You shall seal the blinding light that plagues their dreams. You are the Vessel. You are the Java Knight.
+###### - Born of God and Void. You shall seal the blinding light that plagues their dreams. You are the Vessel. You are the Java Knight.

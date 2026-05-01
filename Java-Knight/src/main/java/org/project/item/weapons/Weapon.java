@@ -1,4 +1,4 @@
-package org.project.object.weapons;
+package org.project.item.weapons;
 
 import org.project.entity.Entity;
 

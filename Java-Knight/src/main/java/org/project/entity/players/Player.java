@@ -1,8 +1,8 @@
 package org.project.entity.players;
 
 import org.project.entity.Entity;
-import org.project.object.armors.Armor;
-import org.project.object.weapons.Weapon;
+import org.project.item.armors.Armor;
+import org.project.item.weapons.Weapon;
 
 // TODO: UPDATE IMPLEMENTATION
 public abstract class Player {
@@ -30,10 +30,10 @@ public abstract class Player {
 
     @Override
     public void defend() {
-        // TODO: (BONUS) IMPLEMENT A DEFENSE METHOD FOR SHIELDS
+       // TODO
     }
 
-    // TODO: (BONUS) UPDATE THE FORMULA OF TAKING DAMAGE
+
     @Override
     public void takeDamage(int damage) {
         hp -= damage - armor.getDefense();

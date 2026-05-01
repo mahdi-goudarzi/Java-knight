@@ -1,4 +1,4 @@
-package org.project.object;
+package org.project.item;
 
 import org.project.entity.Entity;
 
