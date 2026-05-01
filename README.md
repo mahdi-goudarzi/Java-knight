@@ -169,5 +169,5 @@ As the final mandatory step of your development, you must replace the default `R
 - **Deadline**: Submit your assignment before **May 9th, 2026**.
 - **Submission Format**: Push your code to your forked repository, create a PR, and ensure your comprehensive `README.md` is included in the root directory.
 
-![cover](Readme_Pictures\fight.webp)
+![cover](Readme_Pictures/fight.webp)
 ###### Born of God and Void. You shall seal the blinding light that plagues their dreams. You are the Vessel. You are the Java Knight.
