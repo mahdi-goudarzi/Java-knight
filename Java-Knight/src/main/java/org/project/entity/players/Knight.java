@@ -1,6 +1,21 @@
 package org.project.entity.players;
 
-// TODO: UPDATE IMPLEMENTATION
-public class Knight {
-    // TODO: DESIGN KNIGHT'S WEAPON AND ARMOR AND IMPLEMENT THE CONSTRUCTOR
+
+import org.project.entity.Entity;
+import org.project.item.armors.KnightArmor;
+import org.project.item.weapons.Sword;
+
+public class Knight extends Player {
+
+    public Knight(String name){
+        super(name , 50 , 50 , new Sword() , new KnightArmor() ,10);
+    }
+
+    @Override
+    public void specialAbility(Entity target){
+        target.takeDamage(weapon.getDamage() + fistDamage);
+        target.falsepossible();
+    }
+
+
 }

@@ -1,8 +1,11 @@
 package org.project.item.consumables;
 
-// TODO: UPDATE IMPLEMENTATION
-public abstract class Consumable {
-    /*
-    TODO: ADD OTHER REQUIRED AND BONUS METHODS
-    */
+import org.project.entity.Entity;
+import org.project.item.Item;
+
+
+public abstract class Consumable implements Item {
+
+    public abstract void use(Entity target);
+
 }

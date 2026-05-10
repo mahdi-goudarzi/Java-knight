@@ -1,7 +1,10 @@
 package org.project.item.armors;
 
+import org.project.entity.Entity;
+import org.project.item.Item;
+
 // TODO: UPDATE IMPLEMENTATION
-public abstract class Armor {
+public abstract class Armor implements Item {
     private int defense;
     private int maxDefense;
     private int durability;
@@ -12,16 +15,31 @@ public abstract class Armor {
     public Armor(int defense, int durability) {
         this.defense = defense;
         this.durability = durability;
+        this.maxDurability = durability;
+        this.maxDefense = defense;
     }
 
-    public void checkBreak() {
+    public void use(Entity target){
+        durability -= defense;
+    }
+
+
+
+    public boolean checkBreak() {
         if (durability <= 0) {
             isBroke = true;
             defense = 0;
+            return true;
+
         }
+        else {
+            isBroke= false;
+            return false;
+
+        }
+
     }
 
-    // TODO: (BONUS) UPDATE THE REPAIR METHOD
     public void repair() {
         isBroke = false;
         defense = maxDefense;
@@ -34,6 +52,14 @@ public abstract class Armor {
 
     public int getDurability() {
         return durability;
+    }
+
+    public void setMaxDefense(int maxDefense) {
+        this.maxDefense = maxDefense;
+    }
+
+    public void setMaxDurability(int maxDurability) {
+        this.maxDurability = maxDurability;
     }
 
     public boolean isBroke() {

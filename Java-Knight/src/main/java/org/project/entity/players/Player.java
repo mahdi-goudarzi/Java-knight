@@ -4,48 +4,82 @@ import org.project.entity.Entity;
 import org.project.item.armors.Armor;
 import org.project.item.weapons.Weapon;
 
-// TODO: UPDATE IMPLEMENTATION
-public abstract class Player {
-    protected String name;
-    Weapon weapon;
-    Armor armor;
-    private int hp;
-    private int maxHP;
-    private int mp;
-    private int maxMP;
 
-    public Player(String name, int hp, int mp, Weapon weapon, Armor armor) {
+public abstract class Player implements Entity {
+    protected String name;
+    protected Weapon weapon;
+    protected Armor armor;
+    protected int hp;
+    protected int maxHP;
+    protected int mp;
+    protected int maxMP;
+    protected int fistDamage;
+    protected boolean isDefending;
+    protected boolean isalive;
+
+    public Player(String name, int hp, int mp, Weapon weapon, Armor armor , int fistDamage) {
         this.name = name;
         this.hp = hp;
+        this.maxHP=hp;
         this.mp = mp;
-
+        this.maxMP = mp;
         this.weapon = weapon;
         this.armor = armor;
+        this.isDefending=false;
+        this.fistDamage = fistDamage;
+        this.isalive=true;
+    }
+
+
+    @Override
+    public void lightattack(Entity target){
+        target.takeDamage(fistDamage);
     }
 
     @Override
-    public void attack(Entity target) {
+    public void heavyattack(Entity target){
         target.takeDamage(weapon.getDamage());
     }
 
     @Override
     public void defend() {
-       // TODO
+        isDefending =true;
     }
 
 
     @Override
     public void takeDamage(int damage) {
-        hp -= damage - armor.getDefense();
+
+        if(isDefending){
+            damage /= 2;
+            isDefending = false;
+        }
+        if(!armor.checkBreak()){
+            hp -= damage - armor.getDefense();
+            armor.use(this);
+        }
+        else {
+            hp -=damage;
+        }
+
     }
 
     @Override
-    public void heal(int health) {
+    public void healHp(int health) {
         hp += health;
         if (hp > maxHP) {
             hp = maxHP;
         }
     }
+
+    @Override
+    public void healMp(int mp) {
+        this.mp+= mp;
+        if (this.mp > maxMP) {
+            this.mp = maxMP;
+        }
+    }
+
 
     @Override
     public void fillMana(int mana) {
@@ -54,6 +88,8 @@ public abstract class Player {
             mp = maxMP;
         }
     }
+
+    public abstract void specialAbility(Entity target);
 
 
     public String getName() {
@@ -82,8 +118,17 @@ public abstract class Player {
         return weapon;
     }
 
+
     public Armor getArmor() {
         return armor;
     }
 
+    @Override
+    public boolean isalive(){
+        return isalive;
+    }
+
+
+    public void falsepossible(){}
+    public void truepossible(){}
 }
