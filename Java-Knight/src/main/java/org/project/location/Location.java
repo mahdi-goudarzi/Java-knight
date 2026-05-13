@@ -1,5 +1,6 @@
 package org.project.location;
 
+import org.project.entity.Entity;
 import org.project.entity.enemies.Enemy;
 import org.project.entity.enemies.Goblin;
 import org.project.entity.enemies.Skeleton;
@@ -9,21 +10,19 @@ import java.util.ArrayList;
 
 public class Location {
     private String name;
-    private Enemy enemy;
+    private Entity enemie;
 
-    public Location(String name) {
-        this.name=name;
+    public Location(String name, Entity enemie) {
+        this.name = name;
+        this.enemie = enemie;
+    }
 
-        int n = (int) (Math.random()) * 3 ;
-        if(n==0){
-            this.enemy = new Goblin();
-        }
-        if(n==1){
-            this.enemy = new Vampire();
-        }
-        if(n==2){
-            this.enemy = new Skeleton();
-        }
+    public String getName() {
+        return name;
+    }
+
+    public Entity getEnemie() {
+        return enemie;
     }
 
 }

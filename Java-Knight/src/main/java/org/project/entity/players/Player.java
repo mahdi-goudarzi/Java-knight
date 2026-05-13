@@ -16,6 +16,7 @@ public abstract class Player implements Entity {
     protected int fistDamage;
     protected boolean isDefending;
     protected boolean isalive;
+    protected int Xp;
 
     public Player(String name, int hp, int mp, Weapon weapon, Armor armor , int fistDamage) {
         this.name = name;
@@ -28,21 +29,30 @@ public abstract class Player implements Entity {
         this.isDefending=false;
         this.fistDamage = fistDamage;
         this.isalive=true;
+        this.Xp=0;
+
     }
 
 
     @Override
     public void lightattack(Entity target){
+        System.out.println(name + " use light attak "  + "| Damge: " + fistDamage);
         target.takeDamage(fistDamage);
+
     }
 
     @Override
     public void heavyattack(Entity target){
+        System.out.println(name + " use Heavy attak | Damage " + weapon.getDamage());
         target.takeDamage(weapon.getDamage());
+        mp -= weapon.getManaCost();
+
     }
 
     @Override
     public void defend() {
+        System.out.println("Defend mode is active now");
+        mp -=12;
         isDefending =true;
     }
 
@@ -51,14 +61,18 @@ public abstract class Player implements Entity {
     public void takeDamage(int damage) {
 
         if(isDefending){
+            System.out.println("you have Defend this attak (half damage)" );
             damage /= 2;
             isDefending = false;
         }
         if(!armor.checkBreak()){
+            System.out.println("you take " + (damage - armor.getDefense()) +
+                    " Damage.  armor defend: " + armor.getDefense());
             hp -= damage - armor.getDefense();
             armor.use(this);
         }
         else {
+            System.out.println("you take " + (damage - armor.getDefense()));
             hp -=damage;
         }
 
@@ -66,6 +80,8 @@ public abstract class Player implements Entity {
 
     @Override
     public void healHp(int health) {
+        System.out.println("you have got " + health + " Hp");
+        mp -=14;
         hp += health;
         if (hp > maxHP) {
             hp = maxHP;
@@ -74,6 +90,8 @@ public abstract class Player implements Entity {
 
     @Override
     public void healMp(int mp) {
+        System.out.println("you have got " + mp + " Mp");
+        mp -=14;
         this.mp+= mp;
         if (this.mp > maxMP) {
             this.mp = maxMP;
@@ -81,20 +99,26 @@ public abstract class Player implements Entity {
     }
 
 
-    @Override
-    public void fillMana(int mana) {
-        mp += mana;
-        if (mp > maxMP) {
-            mp = maxMP;
-        }
+    public String toString(){
+        return name+ " |Hp: " + hp +"/" + maxHP + " | Mp: " +mp +"/" + maxMP + "| Xp:" +this.Xp ;
     }
 
     public abstract void specialAbility(Entity target);
 
+    public void repair(){
+        this.Xp +=1;
+        this.maxHP +=5;
+        this.maxMP +=5;
+        this.hp = maxHP;
+        this.mp += (maxMP / 4);
+        armor.repair();
+        System.out.println( "Repair: we full your Hp , repair your armor and give you some Mp");
+    }
 
     public String getName() {
         return name;
     }
+
 
     public int getHp() {
         return hp;
@@ -108,6 +132,7 @@ public abstract class Player implements Entity {
     public int getMp() {
         return mp;
     }
+    public boolean getpossible(){ return true;}
 
     @Override
     public int getMaxMP() {
@@ -125,7 +150,7 @@ public abstract class Player implements Entity {
 
     @Override
     public boolean isalive(){
-        return isalive;
+        return hp > 0;
     }
 
 

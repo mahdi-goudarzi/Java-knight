@@ -15,8 +15,7 @@ public abstract class Enemy implements Entity {
     protected int maxHp;
     protected int maxMp;
     protected boolean ispossible;
-    protected boolean haveKey;
-    protected boolean isalive;
+
 
     public Enemy(int hp, int mp, Weapon weapon , Armor armor) {
         this.hp = hp;
@@ -26,32 +25,35 @@ public abstract class Enemy implements Entity {
         this.weapon = weapon;
         this.armor = armor;
         this.ispossible = true;
-        this.isalive=true;
-        int n = (int) (Math.random())*2;
-        if(n==0){
-            haveKey=true;
-        }
-        else {
-            haveKey=false;
-        }
+
     }
 
 
     public void lightattack(Entity target){
+        System.out.println(toString() + " do a light attaked with " + weapon.getDamage() + " damages");
         target.takeDamage(weapon.getDamage());
+
+    }
+
+
+    public void heavyattack(Entity target){
+        System.out.println(toString() + " do a heavy attaked with " + weapon.getDamage() + " damages");
+        target.takeDamage(2 * weapon.getDamage());
     }
 
 
 
-
-
     public void takeDamage(int damage) {
+
         if(!armor.checkBreak()){
             hp -= damage - armor.getDefense();
             armor.use(this);
+            System.out.println(toString() + " take " + (damage -armor.getDefense())
+                    + " Damage. " + armor.getDefense() +" Defens by armor" );
         }
         else {
             hp -=damage;
+            System.out.println(toString() + "take " + (damage));
         };
     }
 
@@ -81,6 +83,7 @@ public abstract class Enemy implements Entity {
     }
     public void truepossible(){
         ispossible=true;}
+
     public boolean getpossible(){
         return ispossible;
     }
@@ -90,18 +93,19 @@ public abstract class Enemy implements Entity {
 
     @Override
     public boolean isalive(){
-        return isalive;
+        return hp>0;
     }
 
     @Override
+    public abstract String toString();
+    public String getName(){return "";}
 
-    public void heavyattack(Entity target){
-        target.takeDamage(weapon.getDamage());
-    }
+    @Override
+
+    public void repair(){}
     public void defend() {}
     public void healHp(int health){}
     public void healMp(int mp){}
-    public void fillMana(int mana){}
 }
 
 

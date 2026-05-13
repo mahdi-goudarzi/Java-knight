@@ -15,12 +15,22 @@ public class Skeleton extends Enemy {
     }
 
     public void specialAbility(Entity target){
-        if(this.isalive == false && this.resurrect == false){
-            this.isalive = true;
+        System.out.println(this.toString() +"use Special ability");
+        if(this.isalive() == false && this.resurrect == false){
             this.hp=25;
             this.mp=15;
+            System.out.println("☠\uFE0F resurrect himself");
         }
 
+        this.resurrect = true;
+
+
+
+    }
+
+
+    public String toString(){
+        return "☠\uFE0F Skeleton ";
     }
 
 }

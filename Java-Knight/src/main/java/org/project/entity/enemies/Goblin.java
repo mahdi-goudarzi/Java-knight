@@ -7,13 +7,19 @@ import org.project.item.weapons.knife;
 public class Goblin extends Enemy {
 
     public Goblin(){
-        super(35 , 25 , new knife() , new EnemyArmor());
+        super(35 , 30 , new knife() , new EnemyArmor());
 
     }
 
     public void specialAbility(Entity target){
-        heavyattack(target);
-        //sout : crirtal
+        System.out.println("\uD83D\uDC79 use critical hit");
+        target.takeDamage(2 * weapon.getDamage());
+        this.mp -=10;
+
+    }
+
+    public String toString(){
+        return "\uD83D\uDC79 Goblin";
     }
 
 }

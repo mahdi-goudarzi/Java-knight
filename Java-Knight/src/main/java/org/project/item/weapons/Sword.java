@@ -6,6 +6,6 @@ import java.util.ArrayList;
 
 public class Sword extends  Weapon {
     public Sword() {
-        super( 20 , 8);
+        super( 23 , 8);
     }
 }

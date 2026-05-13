@@ -7,13 +7,14 @@ import org.project.item.weapons.knife;
 public class Assassin extends Player{
 
     public Assassin(String name){
-        super(name , 60 , 80 ,new knife(), new woodenArmor() , 8);
+        super("🗡️ "+name +"(Assassin)" , 60 , 80 ,new knife(), new woodenArmor() , 8);
     }
 
     public void specialAbility(Entity target){
+        System.out.println(this.getName() + "use special ability, (you are invisible now");
+        mp -= 30;
         target.falsepossible();
-        // sout : na marei ;
-        heavyattack(target);
+        target.takeDamage(weapon.getDamage() + fistDamage);
 
     }
 

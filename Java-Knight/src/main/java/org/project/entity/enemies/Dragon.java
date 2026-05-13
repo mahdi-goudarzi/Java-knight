@@ -17,4 +17,9 @@ public class Dragon extends Enemy{
         heavyattack(target);
         //sout : fire!
     }
+
+    public String toString(){
+        String str = "Dragon |" + "Hp:" + getHp();
+        return str;
+    }
 }

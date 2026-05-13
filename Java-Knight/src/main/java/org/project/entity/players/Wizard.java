@@ -6,10 +6,12 @@ import org.project.item.weapons.wood;
 
 public class Wizard extends Player{
     public Wizard(String name){
-        super(name , 90 , 60 , new wood() , new leatherArmor() , 7 );
+        super("\uD83E\uDDD9\u200D♂\uFE0F " +name+"(Wizard)" , 90 , 60 , new wood() , new leatherArmor() , 7 );
     }
 
     public void specialAbility(Entity target){
+        System.out.println(this.getName() + "use special ability");
+        mp -= 30;
         target.takeDamage(weapon.getDamage() + fistDamage);
         this.healHp(30);
     }
