@@ -25,6 +25,9 @@ public abstract class Armor implements Item {
 
 
     public boolean checkBreak() {
+        if(isBroke){
+            return true;
+        }
         if (durability <= 0) {
             isBroke = true;
             defense = 0;
@@ -63,5 +66,9 @@ public abstract class Armor implements Item {
 
     public boolean isBroke() {
         return isBroke;
+    }
+
+    public void brokeArmor(){
+        isBroke =true;
     }
 }

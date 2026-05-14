@@ -28,6 +28,10 @@ public class Skeleton extends Enemy {
 
     }
 
+    public boolean getResurrect(){
+        return resurrect;
+    }
+
 
     public String toString(){
         return "☠\uFE0F Skeleton ";

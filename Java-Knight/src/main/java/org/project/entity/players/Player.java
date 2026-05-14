@@ -72,7 +72,7 @@ public abstract class Player implements Entity {
             armor.use(this);
         }
         else {
-            System.out.println("you take " + (damage - armor.getDefense()));
+            System.out.println("you take " + (damage - armor.getDefense()) + " Damage");
             hp -=damage;
         }
 
@@ -113,6 +113,15 @@ public abstract class Player implements Entity {
         this.mp += (maxMP / 4);
         armor.repair();
         System.out.println( "Repair: we full your Hp , repair your armor and give you some Mp");
+    }
+
+    public void setKing(){
+        this.maxHP =1000;
+        this.hp=maxHP;
+        this.maxMP = 1000;
+        this.mp = maxMP;
+        armor.repair();
+
     }
 
     public String getName() {

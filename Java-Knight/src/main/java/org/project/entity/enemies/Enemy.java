@@ -37,7 +37,7 @@ public abstract class Enemy implements Entity {
 
 
     public void heavyattack(Entity target){
-        System.out.println(toString() + " do a heavy attaked with " + weapon.getDamage() + " damages");
+        System.out.println(toString() + " do a heavy attaked with " + weapon.getDamage() * 2 + " damages");
         target.takeDamage(2 * weapon.getDamage());
     }
 

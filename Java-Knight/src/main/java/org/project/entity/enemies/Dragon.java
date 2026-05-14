@@ -14,12 +14,14 @@ public class Dragon extends Enemy{
 
 
     public void specialAbility(Entity target){
-        heavyattack(target);
-        //sout : fire!
+        target.getArmor().brokeArmor();
+        System.out.println(toString()+"\uD83D\uDD25  FIRE!!  special ability" );
+        target.takeDamage(2 * weapon.getDamage());
+
+
     }
 
     public String toString(){
-        String str = "Dragon |" + "Hp:" + getHp();
-        return str;
+        return "\uD83D\uDC09 Dragon";
     }
 }

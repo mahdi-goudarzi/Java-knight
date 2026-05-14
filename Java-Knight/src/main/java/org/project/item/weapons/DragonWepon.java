@@ -5,7 +5,7 @@ import org.project.entity.Entity;
 public class DragonWepon extends Weapon{
 
     public DragonWepon(){
-        super(40 , 10);
+        super(25 , 10);
     }
 
     public void use(Entity target){
