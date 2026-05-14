@@ -13,7 +13,7 @@ public class Goblin extends Enemy {
 
     public void specialAbility(Entity target){
         System.out.println("\uD83D\uDC79 use critical hit");
-        target.takeDamage(2 * weapon.getDamage());
+        target.takeDamage(2 * weapon.getDamage() - 5);
         this.mp -=10;
 
     }

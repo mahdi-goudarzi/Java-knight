@@ -13,7 +13,11 @@ public class Wizard extends Player{
         System.out.println(this.getName() + "use special ability");
         mp -= 30;
         target.takeDamage(weapon.getDamage() + fistDamage);
-        this.healHp(30);
+        this.hp += 30;
+        System.out.println(toString()+ "have got 30 Hp");
+        if(hp > maxHP){
+            hp = maxHP;
+        }
     }
 
 

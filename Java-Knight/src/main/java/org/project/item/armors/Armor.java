@@ -25,7 +25,7 @@ public abstract class Armor implements Item {
 
 
     public boolean checkBreak() {
-        if(isBroke){
+        if(isBroke){             // if armor broke by dragon return true
             return true;
         }
         if (durability <= 0) {
@@ -70,5 +70,5 @@ public abstract class Armor implements Item {
 
     public void brokeArmor(){
         isBroke =true;
-    }
+    }   // for dragon attak
 }

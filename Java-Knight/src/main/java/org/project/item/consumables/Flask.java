@@ -6,7 +6,7 @@ public class Flask extends Consumable {
 
     @Override
     public void use(Entity target) {
-        target.healHp(target.getMaxHP() / 4);
+        target.healHp(target.getMaxHP() / 2);
     }
 
 }

@@ -18,6 +18,9 @@ public abstract class Player implements Entity {
     protected boolean isalive;
     protected int Xp;
 
+
+
+
     public Player(String name, int hp, int mp, Weapon weapon, Armor armor , int fistDamage) {
         this.name = name;
         this.hp = hp;
@@ -32,6 +35,8 @@ public abstract class Player implements Entity {
         this.Xp=0;
 
     }
+
+    public abstract void specialAbility(Entity target);
 
 
     @Override
@@ -99,12 +104,13 @@ public abstract class Player implements Entity {
     }
 
 
+    @Override
     public String toString(){
         return name+ " |Hp: " + hp +"/" + maxHP + " | Mp: " +mp +"/" + maxMP + "| Xp:" +this.Xp ;
     }
 
-    public abstract void specialAbility(Entity target);
 
+    @Override
     public void repair(){
         this.Xp +=1;
         this.maxHP +=5;
@@ -121,14 +127,14 @@ public abstract class Player implements Entity {
         this.maxMP = 1000;
         this.mp = maxMP;
         armor.repair();
-
     }
 
+    @Override
     public String getName() {
         return name;
     }
 
-
+    @Override
     public int getHp() {
         return hp;
     }
@@ -138,9 +144,12 @@ public abstract class Player implements Entity {
         return maxHP;
     }
 
+    @Override
     public int getMp() {
         return mp;
     }
+
+    @Override
     public boolean getpossible(){ return true;}
 
     @Override
@@ -148,11 +157,12 @@ public abstract class Player implements Entity {
         return maxMP;
     }
 
+    @Override
     public Weapon getWeapon() {
         return weapon;
     }
 
-
+    @Override
     public Armor getArmor() {
         return armor;
     }
@@ -162,7 +172,7 @@ public abstract class Player implements Entity {
         return hp > 0;
     }
 
-
+    // we should override this function but they are for enemies
     public void falsepossible(){}
     public void truepossible(){}
 }

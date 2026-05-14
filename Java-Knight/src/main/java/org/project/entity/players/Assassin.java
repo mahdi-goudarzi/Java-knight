@@ -11,10 +11,12 @@ public class Assassin extends Player{
     }
 
     public void specialAbility(Entity target){
-        System.out.println(this.getName() + "use special ability, (you are invisible now");
+        System.out.println(this.getName() + "use special ability, (you are invisible now) " +
+                "+ Damge:" +weapon.getDamage() + fistDamage );
         mp -= 30;
         target.falsepossible();
         target.takeDamage(weapon.getDamage() + fistDamage);
+
 
     }
 

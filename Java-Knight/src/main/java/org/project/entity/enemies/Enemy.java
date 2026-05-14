@@ -28,7 +28,10 @@ public abstract class Enemy implements Entity {
 
     }
 
+    public abstract void specialAbility(Entity target);
 
+
+    @Override
     public void lightattack(Entity target){
         System.out.println(toString() + " do a light attaked with " + weapon.getDamage() + " damages");
         target.takeDamage(weapon.getDamage());
@@ -36,13 +39,15 @@ public abstract class Enemy implements Entity {
     }
 
 
+    @Override
     public void heavyattack(Entity target){
         System.out.println(toString() + " do a heavy attaked with " + weapon.getDamage() * 2 + " damages");
-        target.takeDamage(2 * weapon.getDamage());
+        target.takeDamage((2 * weapon.getDamage()) - 10);
     }
 
 
 
+    @Override
     public void takeDamage(int damage) {
 
         if(!armor.checkBreak()){
@@ -57,38 +62,36 @@ public abstract class Enemy implements Entity {
         };
     }
 
+    @Override
     public int getHp() {
         return hp;
     }
-
     public int getMp() {
         return mp;
     }
-
     public int getMaxHP(){
         return maxHp;
     }
     public int getMaxMP(){
         return maxMp;
     }
-
+    @Override
     public Weapon getWeapon() {
         return weapon;
     }
     public Armor getArmor(){return armor;}
 
-
+    @Override
     public void falsepossible(){
         ispossible = false;
     }
     public void truepossible(){
-        ispossible=true;}
+        ispossible=true;
+    }
 
     public boolean getpossible(){
         return ispossible;
     }
-
-    public abstract void specialAbility(Entity target);
 
 
     @Override
@@ -99,9 +102,6 @@ public abstract class Enemy implements Entity {
     @Override
     public abstract String toString();
     public String getName(){return "";}
-
-    @Override
-
     public void repair(){}
     public void defend() {}
     public void healHp(int health){}

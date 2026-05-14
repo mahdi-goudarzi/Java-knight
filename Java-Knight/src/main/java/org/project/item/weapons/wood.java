@@ -3,6 +3,6 @@ package org.project.item.weapons;
 public class wood extends Weapon{
 
     public wood(){
-        super(15, 8);
+        super(16, 8);
     }
 }

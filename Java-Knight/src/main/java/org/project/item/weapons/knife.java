@@ -2,6 +2,6 @@ package org.project.item.weapons;
 
 public class knife extends Weapon{
     public knife(){
-        super(20 , 8);
+        super(15 , 8);
     }
 }
